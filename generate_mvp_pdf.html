@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <title>وثيقة المواصفات التقنية والوظيفية لمنتج الحد الأدنى MVP - ELMajiku Code Hub & LifeOS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+    @page {
+      size: A4;
+      margin: 18mm 14mm 18mm 14mm;
+      @bottom-center {
+        content: "صفحة " counter(page);
+        font-family: 'Cairo', sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      background-color: #ffffff;
+      line-height: 1.65;
+      font-size: 11pt;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Print page breaks */
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .avoid-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* COVER PAGE */
+    .cover-page {
+      min-height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px double #4338ca;
+      padding: 40px 36px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .cover-top-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #4f46e5;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .cover-header {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .cover-title-sub {
+      color: #6366f1;
+      font-size: 13pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .cover-title {
+      font-size: 28pt;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .cover-title-highlight {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-description {
+      font-size: 13pt;
+      color: #475569;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 35px 0;
+    }
+
+    .pillar-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .pillar-icon {
+      font-size: 20pt;
+      margin-bottom: 6px;
+    }
+
+    .pillar-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .pillar-desc {
+      font-size: 8pt;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .cover-recipients {
+      background: #f1f5f9;
+      border-right: 5px solid #4f46e5;
+      padding: 18px 22px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .recipients-title {
+      font-size: 11pt;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .recipient-name {
+      font-size: 12pt;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .recipient-role {
+      font-size: 10pt;
+      color: #4f46e5;
+      font-weight: 600;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 16px;
+      margin-top: 20px;
+      font-size: 9pt;
+      color: #64748b;
+    }
+
+    /* DOCUMENT CONTENT */
+    .section-header {
+      border-bottom: 2.5px solid #4f46e5;
+      padding-bottom: 8px;
+      margin-top: 28px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .section-badge {
+      background: #e0e7ff;
+      color: #4338ca;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+
+    h3 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    h4 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin-right: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* Callout & Alert Box */
+    .callout {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid #4f46e5;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 10pt;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      color: #4338ca;
+      margin-bottom: 4px;
+      font-size: 10.5pt;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-right-color: #d97706;
+    }
+    .callout-warning .callout-title {
+      color: #b45309;
+    }
+
+    .callout-success {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      border-right-color: #16a34a;
+    }
+    .callout-success .callout-title {
+      color: #15803d;
+    }
+
+    /* Architecture Diagram Box */
+    .arch-diagram {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      line-height: 1.5;
+      border: 1px solid #334155;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 9.5pt;
+    }
+
+    th {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 8px 12px;
+      text-align: right;
+      font-weight: 700;
+      border: 1px solid #334155;
+    }
+
+    td {
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Code blocks */
+    pre, code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #4338ca;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9pt;
+    }
+
+    /* Grid boxes for features */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .feature-box {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .feature-box-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 4px;
+    }
+
+    .feature-box-text {
+      font-size: 9pt;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 8.5pt;
+      color: #94a3b8;
+      margin-top: 30px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover-page">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="cover-top-badge">MVP SPECIFICATION DOCUMENT • إصدار رسمي</span>
+        <span style="font-size: 9pt; color: #64748b; font-weight: 700;">قسم هندسة البرمجيات وتكنولوجيا المعلومات</span>
+      </div>
+
+      <div class="cover-header">
+        <div class="cover-title-sub">وثيقة المواصفات التقنية والوظيفية لمنتج الحد الأدنى</div>
+        <h1 class="cover-title">
+          منظومة <span class="cover-title-highlight">ELMajiku Code Hub</span><br />
+          & LifeOS Ecosystem
+        </h1>
+        <p class="cover-description">
+          نظام التشغيل الذكي الشامل لإدارة المسيرة الأكاديمية الجامعية، تشغيل شركات ومشاريع البرمجيات، والنمو القيادي المدعوم بالذكاء الاصطناعي السببي والتنبؤي.
+        </p>
+      </div>
+
+      <div class="cover-pillars">
+        <div class="pillar-card">
+          <div class="pillar-icon">🎓</div>
+          <div class="pillar-title">بوابة التفوق الأكاديمي</div>
+          <div class="pillar-desc">تلخيص ذكي وبنوك أسئلة وحل للعقبات</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">💼</div>
+          <div class="pillar-title">إدارة شركة البرمجيات</div>
+          <div class="pillar-desc">مشاريع وعملاء وفواتير وبوابة مستقلة</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🧠</div>
+          <div class="pillar-title">ذكاء اصطناعي سببي</div>
+          <div class="pillar-desc">تشخيص الجذور وضغط القرارات الحاسمة</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">⚡</div>
+          <div class="pillar-title">نظام الحياة LifeOS</div>
+          <div class="pillar-desc">توازن الأهداف والصحة والمال والأسرة</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cover-recipients">
+        <div class="recipients-title">مُقدَّم رسمياً للمراجعة والتقييم الأكاديمي إلى:</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <div class="recipient-name">السيد الأستاذ الدكتور / حاتم خالد</div>
+            <div class="recipient-role">رئيس قسم البرمجة والحاسبات الموقر</div>
+          </div>
+          <div>
+            <div class="recipient-name">السيدة البشمهندسة / مريم حسين</div>
+            <div class="recipient-role">المشرفة والمراجعة الفنية الموقرة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <div><strong>إعداد وتطوير:</strong> فريق تطوير ELMajiku Code Hub</div>
+        <div><strong>تاريخ الإصدار:</strong> أكتوبر 2026</div>
+        <div><strong>البيئة:</strong> Web + Native Android (Capacitor)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK TO TOC & EXECUTIVE SUMMARY -->
+  <div class="page-break"></div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">فهرس الوثيقة الرسمي</h2>
+      <span class="section-badge">TABLE OF CONTENTS</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
+      <div style="background: #f8fafc; padding: 12px 16px; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 9.5pt;">
+        <p style="margin-bottom: 6px;"><strong>1. المقدمة والملخص التنفيذي (Executive Summary)</strong></p>
+        <p style="margin-bottom: 6px;"><strong>2. بيان المشكلة وفجوة السوق (Market Gap)</strong></p>
+        <p style="margin-bottom: 6px;"><strong>3. فلسفة الحل المقترح (Core Philosophy)</strong></p>
+        <p style="margin-bottom: 6px;"><strong>4. المعمارية التقنية وحزم النظام (Tech Stack)</strong></p>
+        <p style="margin-bottom: 0;"><strong>5. تفصيل المحاور الوظيفية (Functional Modules)</strong></p>
+      </div>
+      <div style="background: #f8fafc; padding: 12px 16px; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 9.5pt;">
+        <p style="margin-bottom: 6px;"><strong>6. محركات الذكاء الاصطناعي السببية والتنبؤية</strong></p>
+        <p style="margin-bottom: 6px;"><strong>7. نموذج البيانات وقاعدة البيانات (Prisma Models)</strong></p>
+        <p style="margin-bottom: 6px;"><strong>8. الأمان والموثوقية والتشغيل دون اتصال</strong></p>
+        <p style="margin-bottom: 6px;"><strong>9. خارطة الطريق المستقبلية (Roadmap)</strong></p>
+        <p style="margin-bottom: 0;"><strong>10. خاتمة التقديم وكلمة الشكر</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">1. المقدمة والملخص التنفيذي (Executive Summary)</h2>
+      <span class="section-badge">SECTION 01</span>
+    </div>
+    <p>
+      يمثل مشروع <strong>ELMajiku Code Hub & LifeOS</strong> طفرة معمارية في برمجيات الإنتاجية وإدارة الأداء، حيث يدمج بين متطلبات الحياة الدراسية والأكاديمية للمطورين والطلبة، وبين إدارة شركة برمجيات فعلية (Software House)، مع ضبط توازن الحياة الشخصية (صحة، مال، أسرة، أهداف) عبر محرك ذكاء اصطناعي سببي وتنبؤي فائق التطور.
+    </p>
+    <div class="callout callout-success">
+      <div class="callout-title">القيمة الجوهرية المضافة (Unique Value Proposition)</div>
+      على خلاف التطبيقات التجارية التي تقتصر على سرد المهام والمواعيد بشكل جامد (Passive Trackers)، تقدم هذه المنظومة مفهوماً جديداً يُسمى <strong>"ضغط القرارات والتحليل السببي" (Decision Compression & Causal Intelligence)</strong>، حيث يستطيع النظام إدراك العلاقة بين انخفاض ساعات نوم المبرمج وتأخر تسليم كود العميل، ليقدم له نصيحة حاسمة واستباقية تمنع الإرهاق المهني (Burnout) قبل وقوعه.
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">2. بيان المشكلة وحاجة السوق (Problem Statement & Market Gap)</h2>
+      <span class="section-badge">SECTION 02</span>
+    </div>
+    <p>يعاني الطالب المبرمج ورائد الأعمال التقني الناشئ من فجوات هيكلية حادة في أدوات العمل اليومية:</p>
+    <ul>
+      <li><strong>التشتت المعرفي (Cognitive Fragmentation):</strong> الحاجة لاستخدام 6 إلى 8 برامج وتطبيقات مختلفة (Notion للدراسة، Trello لمشاريع العمل، Excel للفواتير والمصاريف، Google Keep للملاحظات، وتطبيقات أخرى للعادات والصحة).</li>
+      <li><strong>انعدام التوازن الحياتي ووقوع الإرهاق (Burnout Risk):** اندفاع المطور لإرضاء عملاء البرمجيات يؤدي غالباً لإهمال موعد امتحان جامعي أو إهمال الصحة والنوم، دون وجود نظام موحد ينبهه لهذا الخلل الخفي.</li>
+      <li><strong>الهدر الزمني في معالجة المحاضرات:</strong> ضياع وقت ثمين في تلخيص المحاضرات الطويلة يدوياً والبحث عن نماذج امتحانات وتدريبات برمجية عملية.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">3. الرؤية وفلسفة الحل المقترح (System Philosophy)</h2>
+      <span class="section-badge">SECTION 03</span>
+    </div>
+    <p>
+      يرتكز النظام على مبدأين هندسيين أساسيين:
+    </p>
+    <ol>
+      <li><strong>تكامل وتوازن الدوائر الحياتية (Equilibrium of Life Domains):</strong> معالجة الإنسان ككل موحد متناغم (طالب علم، مهندس برمجيات، رب أسرة، وصاحب صحة ومال).</li>
+      <li><strong>حجر الدومينو الأكبر أثراً (Single Highest-Leverage Decision):</strong> خوارزمية تصفية ذكية تجمع مئات الإشارات والمواعيد المتراكمة وتضغطها للمستخدم في قرار عملي وحيد يفتح أمامه أكبر قدر من الإنجاز ويزيل أعلى نسبة من الضغط النفسي.</li>
+    </ol>
+  </div>
+
+  <!-- PAGE BREAK TO ARCHITECTURE -->
+  <div class="page-break"></div>
+
+  <!-- SECTION 4 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">4. المعمارية التقنية والبنية التحتية (System Architecture)</h2>
+      <span class="section-badge">SECTION 04</span>
+    </div>
+    <p>
+      تم تصميم النظام وفق أحدث معايير هندسة البرمجيات لعام 2026، مع التركيز على الأداء الفائق والسرعة والأمان:
+    </p>
+
+    <div class="arch-diagram">
++---------------------------------------------------------------------------------+
+|                       CLIENT LAYER (Web & Native Android)                       |
+|   React 19 + TypeScript + TailwindCSS v4 + Framer Motion + Capacitor 8 Mobile   |
++---------------------------------------+-----------------------------------------+
+                                        |  RESTful JSON API / JWT Bearer
+                                        v
++---------------------------------------------------------------------------------+
+|                         BACKEND API & SECURITY LAYER                            |
+|       Express (Node.js/TSX) + Helmet + CORS + Auth & AI Rate Limiters           |
++-------------------+-----------------------------+-------------------------------+
+                    |                             |
+                    v                             v
++------------------------------------+  +-----------------------------------------+
+|     DATA LAYER & ORM (Prisma)      |  |          AI ORCHESTRATION LAYER         |
+| SQLite / Relational Architecture   |  | Google Gemini 3.7 Flash (@google/genai) |
+| 22 Indexed Models + Cascade Delete |  | + Strategic Offline Fallback Engine     |
++------------------------------------+  +-----------------------------------------+
+    </div>
+
+    <h3>جدول الحزم البرمجية والمسؤوليات الفنية:</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>الطبقة التقنية</th>
+          <th>المكتبة / التقنية</th>
+          <th>الدور والمسؤولية الفنية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>واجهة المستخدم (UI)</strong></td>
+          <td>React 19 + TypeScript 5.8</td>
+          <td>بناء واجهات سريعة وتفاعلية مع صرامة تامة في الأنواع البيانية ومنع أخطاء Runtime.</td>
+        </tr>
+        <tr>
+          <td><strong>التصميم والأنيميشن</strong></td>
+          <td>TailwindCSS v4 + Framer Motion</td>
+          <td>تصميم Dark Mode عصري ومريح للعين مع سلاسة حركة ميكرو-أنيميشن فائقة.</td>
+        </tr>
+        <tr>
+          <td><strong>الخادم البرمجي (Backend)</strong></td>
+          <td>Node.js + Express + TSX</td>
+          <td>معالجة الطلبات، تطبيق سياسات الحماية، ونمذجة الأعمال بنمط MVC المنظم.</td>
+        </tr>
+        <tr>
+          <td><strong>قواعد البيانات</strong></td>
+          <td>Prisma ORM + SQLite</td>
+          <td>22 جدولاً بيانياً علائقياً، فهارس مركبة للاستعلام السريع، وحذف آمن متسلسل.</td>
+        </tr>
+        <tr>
+          <td><strong>الذكاء الاصطناعي</strong></td>
+          <td>Google Gemini 3.7 Flash</td>
+          <td>توليد الأسئلة، تلخيص المحاضرات، حل العقبات البرمجية، والاستشارات الحياتية الفورية.</td>
+        </tr>
+        <tr>
+          <td><strong>المرونة دون اتصال</strong></td>
+          <td>Strategic Offline Fallbacks</td>
+          <td>محاكاة خوارزمية ذكية تضمن استمرار عمل كافة ميزات الـ AI حتى في حال انقطاع الإنترنت.</td>
+        </tr>
+        <tr>
+          <td><strong>دعم الهاتف الذكي</strong></td>
+          <td>Capacitor 8 (Android Core)</td>
+          <td>توليد تطبيق أندرويد حقيقي أصيل (Native APK) يعمل بكفاءة على كافة الهواتف.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">5. المحاور الوظيفية لمنتج الحد الأدنى (MVP Modules)</h2>
+      <span class="section-badge">SECTION 05</span>
+    </div>
+
+    <h3>5.1 بوابة التفوق الأكاديمي والجامعي (Student Hub)</h3>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <div class="feature-box-title">📚 مدير المواد والمقررات (Subjects Manager)</div>
+        <div class="feature-box-text">تسجيل أسماء المقررات، أكواد المواد، الساعات المعتمدة، أساتذة المادة، مع نظام تمييز لوني ديناميكي.</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-title">🤖 معالج ومحلل المحاضرات الذكي (AI Summarizer)</div>
+        <div class="feature-box-text">توليد ملخص للمحاضرة، استخراج أهم 5 مصطلحات، بنك أسئلة امتحانات (مقالي، MCQ، تطبيقي عملي)، وبطاقات Flashcards.</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-title">🛠️ معالج وحلال العقبات البرمجية (Obstacle Solver)</div>
+        <div class="feature-box-text">تشخيص فوري للمشاكل التقنية والبرمجية واقتراح كود وحلول مرتبة خطوة بخطوة مع مصادر التعلم.</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-title">📝 المذكرات الذكية وجدول الاختبارات</div>
+        <div class="feature-box-text">أجندة بمواعيد اختبارات الميدتيرم والفاينال ومذكرات دراسية منظمة بنمط Markdown جاهزة للطباعة والتصدير.</div>
+      </div>
+    </div>
+
+    <h3>5.2 نظام إدارة شركة ومشاريع البرمجيات (Company Hub)</h3>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <div class="feature-box-title">🚀 مدير المشاريع ومراحل التقدم (Projects Manager)</div>
+        <div class="feature-box-text">تتبع مراحل تسليم التطبيقات والمواقع، نسب الإنجاز المئوية، وربط مهام المطورين بكل مشروع.</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-title">⏱️ تتبع الوقت وحضور الفريق (Time Tracking)</div>
+        <div class="feature-box-text">توثيق ساعات عمل المبرمجين وتكاليف التطوير بالساعة لكل مهمة برمجية منجزة.</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-title">💳 إدارة العملاء والفواتير (Clients & Invoices CRM)</div>
+        <div class="feature-box-text">قاعدة بيانات العملاء، إصدار فواتير برمجية رسمية، وتتبع حالات التحصيل (مدفوعة، معلقة، متأخرة).</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-title">🌐 بوابة العميل المستقلة (Dedicated Client Portal)</div>
+        <div class="feature-box-text">واجهة خاصة يدخل عبرها العميل للاطلاع على تقدم مشروعه، التحديثات الدورية، وتنزيل الفواتير.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK TO INTELLIGENCE ENGINES -->
+  <div class="page-break"></div>
+
+  <!-- SECTION 5 CONT & SECTION 6 -->
+  <div class="avoid-break">
+    <h3>5.3 مركز المحتوى والتسويق الرقمي (Content & Marketing CMS)</h3>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <div class="feature-box-title">📅 تقويم وجدولة النشر متعدد المنصات</div>
+        <div class="feature-box-text">إدارة خطة النشر على LinkedIn, Facebook, X وتتبع حالة المنشورات من المسودة حتى النشر.</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-title">✍️ كاتب المحتوى التسويقي الذكي (AI Copywriter)</div>
+        <div class="feature-box-text">صياغة منشورات احترافية تسوق لخدمات الشركة مع خطافات قوية وهاشتاجات وتوصيات بتوقيت النشر.</div>
+      </div>
+    </div>
+
+    <h3>5.4 نظام تشغيل الحياة الشامل (LifeOS Multi-Domain Workspace)</h3>
+    <p>لوحة تفاعلية تدمج 8 أبعاد حياتية لضمان الاستمرارية والنمو الشخصي:</p>
+    <ul>
+      <li><strong>الأهداف الكبرى (Life Goals):</strong> تتبع الأهداف الاستراتيجية مع معالم فرعية (Milestones) وشريط تقدم حي.</li>
+      <li><strong>سلاسل العادات (Habits & Streaks):</strong> بناء العادات اليومية مع مكافآت مرئية للالتزام المتواصل.</li>
+      <li><strong>المؤشرات الصحية (Health Tracking):</strong> رصد ساعات النوم، شرب الماء، الرياضة، والحالة النفسية.</li>
+      <li><strong>الإدارة المالية الشخصية (Finance):</strong> رصد الدخل والمصروفات والمدخرات والتحكم في التدفق النقدي.</li>
+      <li><strong>شؤون الأسرة والمناسبات (Family Hub):</strong> حفظ التزامات العائلة والمناسبات الاجتماعية الهامة.</li>
+      <li><strong>قاعدة المعرفة (Knowledge Base) وشريط الحياة (Timeline):</strong> أرشيف للأفكار والقرارات المحورية.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">6. الابتكار الحصري: محركات الذكاء الاصطناعي والتحليل السببي</h2>
+      <span class="section-badge">SECTION 06</span>
+    </div>
+    <p>
+      أبرز ما يميز المشروع من الناحية الخوارزمية والهندسية هو حزمة المحركات الاستباقية المبرمجة في <code>src/services</code>:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>المحرك الذكي</th>
+          <th>الملف المصدري</th>
+          <th>الوظيفة الخوارزمية والميزة المبتكرة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>محرك التحليل السببي (Causal Engine)</strong></td>
+          <td><code>lifeOSCausalEngine.ts</code></td>
+          <td>يربط المتغيرات المنفصلة لاكتشاف "الجذر الحقيقي للمشكلة"؛ مثلاً: يربط عجز النوم بتأخر مهام كود العميل ويوضح للمستخدم السبب والنتيجة رياضياً.</td>
+        </tr>
+        <tr>
+          <td><strong>محرك ضغط القرارات (Decision Compression)</strong></td>
+          <td><code>DecisionCompression</code></td>
+          <td>يختزل 50 مهمة وإشعاراً في <strong>قرار واحد حاسم</strong> يحقق أعلى عائد من الطاقة والإنجاز اليومي (High-Leverage Pivot).</td>
+        </tr>
+        <tr>
+          <td><strong>محرك التنبؤ بالمسارات (Predictive Engine)</strong></td>
+          <td><code>lifeOSPredictiveEngine.ts</code></td>
+          <td>يتنبأ بمعدلات انزلاق الأهداف (Goal Delay Slippage) ونسبة احتمالية الإرهاق المهني (Burnout Probability) قبل حدوثها بأسبوع.</td>
+        </tr>
+        <tr>
+          <td><strong>محرك رصد الفرص (Opportunity Engine)</strong></td>
+          <td><code>lifeOSOpportunityEngine.ts</code></td>
+          <td>يكتشف "الزخم الإيجابي" ونقاط القوة غير المستغلة لتسريع تسليم مشاريع العمل مستغلاً فترات الهدوء الأكاديمي.</td>
+        </tr>
+        <tr>
+          <td><strong>المستشار التنفيذي الموحد (Executive AI Coach)</strong></td>
+          <td><code>server.ts /api/ai/chat</code></td>
+          <td>مستشار محادثة ذكي مدعم بالسياق الكامل للمستخدم؛ يقدم خططاً أسبوعية متوازنة تدمج العمل والدراسة والأسرة.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGE BREAK TO SECURITY & ROADMAP -->
+  <div class="page-break"></div>
+
+  <!-- SECTION 7 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">7. نموذج البيانات وقاعدة البيانات (Prisma Architecture)</h2>
+      <span class="section-badge">SECTION 07</span>
+    </div>
+    <p>
+      تم تصميم بنية قاعدة البيانات لتتحمل آلاف السجلات بكفاءة وسرعة استعلام عالية عبر <strong>22 نموذجاً برمجياً في Prisma ORM</strong>:
+    </p>
+    <ul>
+      <li><strong>النماذج الأكاديمية:</strong> <code>Subject</code>, <code>Lecture</code>, <code>Task</code>, <code>Obstacle</code>, <code>Exam</code>, <code>StudentNote</code>.</li>
+      <li><strong>نماذج شركة البرمجيات:</strong> <code>Project</code>, <code>TimeLog</code>, <code>Client</code>, <code>Invoice</code>, <code>ContentPost</code>, <code>AppNotification</code>.</li>
+      <li><strong>نماذج LifeOS ونمط الحياة:</strong> <code>LifeGoal</code>, <code>LifeHabit</code>, <code>HealthMetric</code>, <code>FinanceTransaction</code>, <code>FamilyMember</code>, <code>FamilyEvent</code>, <code>KnowledgeNote</code>, <code>UserProfileData</code>, <code>LifeEventRecord</code>.</li>
+      <li><strong>الأداء السريع:</strong> تعيين فهارس مركبة مثل <code>@@index([userId, updatedAt])</code> لتسريع استرجاع البيانات ومزامنتها، مع سياسة <code>Cascade Delete</code> لضمان ترابط وسلامة العلاقات.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 8 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">8. الأمان والموثوقية والتشغيل دون اتصال (Security & Resilience)</h2>
+      <span class="section-badge">SECTION 08</span>
+    </div>
+    <ul>
+      <li><strong>الحماية عند الإقلاع (Boot-Time Verification):</strong> الخادم يرفض الإقلاع إن لم يكن مفتاح التشفير <code>JWT_SECRET</code> مؤمناً بطول لا يقل عن 32 محرفاً لمنع الاختراق.</li>
+      <li><strong>حماية الترويسات ومعدل الطلبات:</strong> تطبيق حزمة <code>helmet</code> المتقدمة، وضبط سياسات <code>CORS</code>، مع تقييد معدل طلبات التوثيق والذكاء الاصطناعي (Rate Limiters).</li>
+      <li><strong>المرونة بدون إنترنت (Strategic Offline Fallback):</strong> احتواء النظام على مولدات احتياطية مدمجة تحاكي استجابات الـ AI دون أي تعطل للتطبيق.</li>
+      <li><strong>خدمات التصدير والحفظ:</strong> نظام نسخ احتياطي واستيراد بملفات JSON المشفرة، مع خدمة تصدير مذكرات المحاضرات لملفات PDF جاهزة للطباعة فورياً.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 9 & 10 -->
+  <div class="avoid-break">
+    <div class="section-header">
+      <h2 class="section-title">9. خارطة الطريق المستقبلية (Future Roadmap)</h2>
+      <span class="section-badge">SECTION 09</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>المرحلة</th>
+          <th>النطاق والمستهدفات التطويرية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>المرحلة الحالية (Current MVP)</strong></td>
+          <td>إطلاق كامل لجميع البوابات (أكاديمي، شركة، محتوى، LifeOS)، تكامل Gemini 3.7، والمحركات السببية والتنبؤية، وتوافق الويب والأندرويد.</td>
+        </tr>
+        <tr>
+          <td><strong>الإصدار القادم (v1.1)</strong></td>
+          <td>الربط المباشر مع تقاويم Google Calendar و Outlook لمزامنة مواعيد المحاضرات وتسليمات البرمجيات تلقائياً.</td>
+        </tr>
+        <tr>
+          <td><strong>إصدار الذكاء المحلي (v1.2)</strong></td>
+          <td>دعم تشغيل نماذج لغوية مصغرة محلياً على جهاز المستخدم دون الحاجة للإنترنت (On-Device Local AI).</td>
+        </tr>
+        <tr>
+          <td><strong>إصدار المؤسسات (v2.0)</strong></td>
+          <td>نشر التطبيق على Google Play Store وتوفير نسخة تشغيل سحابية متعددة المستأجرين (Multi-tenant) للجامعات والشركات.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 10 -->
+  <div class="avoid-break" style="margin-top: 24px;">
+    <div class="section-header">
+      <h2 class="section-title">10. الخاتمة ورسالة التقديم (Submission Closing)</h2>
+      <span class="section-badge">SECTION 10</span>
+    </div>
+    <p>
+      في الختام، يمثل مشروع <strong>ELMajiku Code Hub & LifeOS</strong> نموذجاً تطبيقياً فريداً يبرهن على أن تكنولوجيا البرمجيات الحديثة قادرة على تمكين الإنسان والمطور من تحقيق أقصى درجات الإنجاز المهني والتفوق الدراسي دون التضحية بالصحة أو الواجبات الأسرية.
+    </p>
+    <p>
+      نتقدم بهذه الوثيقة الهندسية المتكاملة إلى كل من:
+    </p>
+    <div style="background: #f1f5f9; padding: 14px 18px; border-radius: 8px; border-right: 4px solid #4f46e5; margin: 12px 0;">
+      <p style="margin-bottom: 6px;"><strong>• السيد الأستاذ الدكتور / حاتم خالد (رئيس قسم البرمجة)</strong> — تقديراً لجهوده ورعايته للمنظومة التعليمية والتقنية.</p>
+      <p style="margin-bottom: 0;"><strong>• السيدة البشمهندسة / مريم حسين (المشرفة والمراجعة الفنية)</strong> — تقديراً لدعمها المستمر وتوجيهاتها الفنية السديدة.</p>
+    </div>
+    <p style="text-align: center; margin-top: 20px; font-weight: 700; color: #4338ca;">
+      والله ولي التوفيق والسداد،،
+    </p>
+    <div class="footer-note">
+      منظومة ELMajiku Code Hub & LifeOS Ecosystem © 2026 — جميع الحقوق محفوظة
+    </div>
+  </div>
+
+</body>
+</html>

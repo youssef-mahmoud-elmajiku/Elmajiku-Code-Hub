@@ -1,0 +1,381 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("CLIENT")
+  googleAccountId String?
+  googleEmail     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  projects      Project[]
+  tasks         Task[]
+  subjects      Subject[]
+  lectures      Lecture[]
+  obstacles     Obstacle[]
+  exams         Exam[]
+  studentNotes  StudentNote[]
+  timeLogs      TimeLog[]
+  clients       Client[]
+  invoices      Invoice[]
+  contentPosts  ContentPost[]
+  notifications AppNotification[]
+  lifeGoals     LifeGoal[]
+  lifeHabits    LifeHabit[]
+  healthMetrics HealthMetric[]
+  financeTransactions FinanceTransaction[]
+  familyMembers FamilyMember[]
+  familyEvents  FamilyEvent[]
+  knowledgeNotes KnowledgeNote[]
+  userProfileData UserProfileData?
+  lifeEvents    LifeEventRecord[]
+}
+
+model Subject {
+  id          String   @id @default(uuid())
+  name        String
+  code        String?
+  credits     Int?
+  color       String   @default("#6366f1")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lectures    Lecture[]
+  exams       Exam[]
+  notes       StudentNote[]
+
+  @@index([userId, updatedAt])
+}
+
+model Lecture {
+  id          String   @id @default(uuid())
+  title       String
+  date        String
+  duration    Int
+  status      String   @default("upcoming")
+  aiSummary   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model Task {
+  id          String   @id @default(uuid())
+  title       String
+  status      String   @default("todo")
+  priority    String   @default("medium")
+  type        String   @default("COMPANY")
+  dueDate     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId   String?
+  project     Project? @relation(fields: [projectId], references: [id])
+
+  @@index([userId, updatedAt])
+}
+
+model Obstacle {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  status      String   @default("open")
+  priority    String   @default("high")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model Exam {
+  id          String   @id @default(uuid())
+  title       String
+  date        String
+  time        String?
+  type        String   @default("midterm")
+  weight      Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model StudentNote {
+  id          String   @id @default(uuid())
+  title       String
+  content     String
+  tags        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  subjectId   String?
+  subject     Subject? @relation(fields: [subjectId], references: [id])
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  status      String   @default("planning")
+  progress    Int      @default(0)
+  dueDate     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks       Task[]
+
+  @@index([userId, updatedAt])
+}
+
+model TimeLog {
+  id          String   @id @default(uuid())
+  date        String
+  hours       Float
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model Client {
+  id          String   @id @default(uuid())
+  name        String
+  company     String?
+  email       String?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoices    Invoice[]
+
+  @@index([userId, updatedAt])
+}
+
+model Invoice {
+  id          String   @id @default(uuid())
+  amount      Float
+  status      String   @default("pending")
+  dueDate     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  clientId    String
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model ContentPost {
+  id          String   @id @default(uuid())
+  title       String
+  platform    String   @default("twitter")
+  status      String   @default("draft")
+  scheduledFor String?
+  content     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model AppNotification {
+  id          String   @id @default(uuid())
+  title       String
+  message     String?
+  type        String   @default("info")
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+// 🌟 LifeOS Core Persistence Models (Phase 10A Hardening)
+model LifeGoal {
+  id          String    @id
+  title       String
+  domainId    String    @default("goals")
+  description String?
+  targetDate  String?
+  progress    Int       @default(0)
+  status      String    @default("active") // active | completed | paused
+  milestones  String?   // JSON stringified GoalMilestone[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}
+
+model LifeHabit {
+  id               String    @id
+  title            String
+  domainId         String    @default("health")
+  frequency        String    @default("daily")
+  streak           Int       @default(0)
+  isCompletedToday Boolean   @default(false)
+  completedDates   String?   // JSON stringified string[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  deletedAt        DateTime?
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}
+
+model HealthMetric {
+  id             String    @id
+  date           String
+  waterCups      Int       @default(0)
+  workoutMinutes Int       @default(0)
+  sleepHours     Float     @default(7)
+  mood           String    @default("good")
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}
+
+model FinanceTransaction {
+  id          String    @id
+  title       String
+  amount      Float
+  type        String    // income | expense | savings
+  category    String
+  date        String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}
+
+model FamilyMember {
+  id          String    @id
+  name        String
+  role        String    // father | mother | son | daughter | other
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}
+
+model FamilyEvent {
+  id          String    @id
+  title       String
+  date        String
+  category    String    @default("gathering")
+  isCompleted Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}
+
+model KnowledgeNote {
+  id          String    @id
+  title       String
+  category    String
+  content     String
+  tags        String?   // JSON stringified string[]
+  domainId    String    @default("knowledge")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}
+
+model UserProfileData {
+  id                     String    @id
+  userId                 String    @unique
+  persona                String    @default("polymath")
+  activeDomains          String    // JSON stringified string[]
+  hasCompletedOnboarding Boolean   @default(false)
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  deletedAt              DateTime?
+  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}
+
+model LifeEventRecord {
+  id          String    @id
+  domainId    String
+  type        String
+  title       String
+  description String?
+  metadata    String?   // JSON stringified
+  timestamp   String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+}

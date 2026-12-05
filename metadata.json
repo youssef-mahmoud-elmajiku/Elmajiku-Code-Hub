@@ -1,0 +1,6 @@
+{
+  "name": "Elmajilu Code Hub",
+  "description": "منصة متكاملة تجمع بين إدارة الدراسة الجامعية وشركة البرمجيات Elmajilu Code مع المساعد الذكي وبوابة العملاء وإدارة المحتوى",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
